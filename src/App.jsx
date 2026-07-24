@@ -1,22 +1,26 @@
 import './App.css'
 import Card from './components/Card'
+import Section from './components/Section'
+import { cursos } from "./API/cursos"
 
-function btnComprar () {
-  confirm("Deseja comprar esse curso?")
-}
-
-function btnInserir () {
-  confirm("Deseja inserir esse curso no carrinho?")
+function btnComprar(curso) {
+  confirm(`Deseja comprar o curso de ${curso}?`)
 }
 
 function App() {
   console.log("Executado a partir da lógica do componente")
   return (
     <>
-      <Card rosa titulo="Desenvolvimento Fullstack" professor="Nayara" desc="Comprar" onclick={btnComprar}/>
-      <Card titulo="Marketing Digital" desc="Inserir" onclick={btnInserir}/>
-      <Card titulo="DevOps" desc="Adicionar ao carrinho"/>
-      <Card titulo="PowerBI" desc="Comprar"/>
+      <Section titulo="Cursos Disponíveis">
+        {cursos.map((curso, index) => (
+          <Card 
+          key={index}
+          titulo={curso.curso} 
+          desc="Comprar" 
+          professor={curso.professor || undefined} 
+          onclick={() => btnComprar(curso.curso)} />
+        ))}
+      </Section>
     </>
   )
 }
